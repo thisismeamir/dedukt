@@ -1,0 +1,51 @@
+// DeduKt Core Stdlib: Propositional Equality Lemmas (Spec v0.1 §3.2–3.3)
+// Propositional equality (x = y) is strictly distinct from definitional equality (≡).
+
+theorem IdentityEquality
+    (x : Nat)
+    : x = x
+{
+    proof {
+        refl
+    }
+}
+
+theorem EqSymm
+    (A : Type₀)
+    (x : A)
+    (y : A)
+    (h : x = y)
+    : y = x
+{
+    proof {
+        J(A, (a : A, b : A, _ : a = b) -> b = a, (a : A) -> refl, x, y, h)
+    }
+}
+
+theorem EqTrans
+    (A : Type₀)
+    (x : A)
+    (y : A)
+    (z : A)
+    (h1 : x = y)
+    (h2 : y = z)
+    : x = z
+{
+    proof {
+        J(A, (a : A, b : A, _ : a = b) -> (b = z) -> (a = z), (a : A) -> (q : a = z) -> q, x, y, h1)(h2)
+    }
+}
+
+theorem EqCong
+    (A : Type₀)
+    (B : Type₀)
+    (f : A -> B)
+    (x : A)
+    (y : A)
+    (h : x = y)
+    : f(x) = f(y)
+{
+    proof {
+        J(A, (a : A, b : A, _ : a = b) -> f(a) = f(b), (a : A) -> refl, x, y, h)
+    }
+}

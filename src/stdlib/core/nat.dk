@@ -1,0 +1,22 @@
+// DeduKt Core Stdlib: Natural Numbers & Subtype Embedding (Spec v0.1 §3.1, §5.1–5.2)
+
+fun AddNat (a : Nat) (b : Nat) : Nat {
+    return natElim((_ : Nat) -> Nat, b, (_ : Nat, acc : Nat) -> succ(acc), a);
+}
+
+fun MulNat (a : Nat) (b : Nat) : Nat {
+    return natElim((_ : Nat) -> Nat, zero, (_ : Nat, acc : Nat) -> AddNat(b, acc), a);
+}
+
+theorem AddZeroLeft
+    (n : Nat)
+    : AddNat(zero, n) = n
+{
+    proof {
+        refl
+    }
+}
+
+// Explicit subtype relationship with mandatory embedding coercion (Spec §5.2)
+Nat <: Real
+embed : Nat -> Real

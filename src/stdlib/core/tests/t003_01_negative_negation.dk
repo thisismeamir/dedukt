@@ -1,0 +1,10 @@
+// Negative Wave 1 fixture: Spec §4.3 & §16.7
+// Absence of a proof of Positive(x) must NOT establish !Positive(x).
+@context InvalidNegation {
+    assume (x : Real)
+    theorem BogusNegation : x :: !Positive {
+        proof {
+            refl
+        }
+    }
+}

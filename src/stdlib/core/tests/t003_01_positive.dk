@@ -1,0 +1,8 @@
+// Positive Wave 1 fixture: Spec §3.3, §4.4, §5.2
+@context CoreStdlibSmoke {
+    assume (xNat : Nat)
+    xReal = embed(xNat);
+
+    assume (op : Operator :: !Commutative, Associative)
+    idProof = IdentityEquality(xNat);
+}

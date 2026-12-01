@@ -1,0 +1,50 @@
+// DeduKt Core Stdlib: Core Mathematical Property Declarations (Spec v0.1 §4.2, §4.6, §6.3)
+// Properties are propositions, not arbitrary metadata; declaring them proves nothing automatically.
+
+property Associative (A : Type₀) (op : (A, A) -> A) {
+    law : (a : A) -> (b : A) -> (c : A) -> op(op(a, b), c) = op(a, op(b, c))
+}
+
+property Commutative (A : Type₀) (op : (A, A) -> A) {
+    law : (a : A) -> (b : A) -> op(a, b) = op(b, a)
+}
+
+property Identity (A : Type₀) (op : (A, A) -> A) (e : A) {
+    leftId : (a : A) -> op(e, a) = a
+    rightId : (a : A) -> op(a, e) = a
+}
+
+property Positive (x : Real) {
+    witness : Type₀
+}
+
+property NonZero (x : Real) {
+    witness : Not(x = embed(zero))
+}
+
+property Ordered (T : Type₀) {
+    leq : (T, T) -> Type₀
+}
+
+property Continuous (T : Type₀) {
+    witness : Type₀
+}
+
+property OrderedField (F : Type₀) {
+    ordered : F :: Ordered
+}
+
+property VectorSpace (V : Type₀) {
+    carrier : Type₀
+}
+
+property AssociativeAlgebra (A : Type₀) {
+    carrier : Type₀
+}
+
+// Generic identity function (Spec §6.3)
+fun Identity
+    : (x : T) -> T
+{
+    return x;
+}

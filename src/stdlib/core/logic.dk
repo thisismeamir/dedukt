@@ -1,0 +1,35 @@
+// DeduKt Core Stdlib: Constructive Logic Foundations (Spec v0.1 §3.1, §3.4, §4.3)
+// Pure unprivileged DeduKt — no classical axioms, no default proof irrelevance.
+
+// Constructive negation: !P ≡ P -> Empty (⊥)
+fun Not (P : Type₀) : Type₀ {
+    return P -> Empty;
+}
+
+// Ex falso quodlibet (elimination of Empty)
+fun ExFalso (P : Type₀) (absurd : Empty) : P {
+    return absurdElim(P, absurd);
+}
+
+// Constructive double-negation introduction (DNE is intentionally omitted per §3.4)
+theorem DoubleNegIntro
+    (P : Type₀)
+    (p : P)
+    : Not(Not(P))
+{
+    proof {
+        return (h : Not(P)) -> h(p);
+    }
+}
+
+inductive Bool : Type₀ {
+    true : Bool
+    false : Bool
+}
+
+fun NotBool (b : Bool) : Bool {
+    return match b {
+        true => false
+        false => true
+    };
+}

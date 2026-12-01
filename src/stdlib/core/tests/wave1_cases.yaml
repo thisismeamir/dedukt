@@ -1,0 +1,14 @@
+schema_version: 1
+task: "T003"
+suite: "stdlib-core-wave1"
+cases:
+  - id: "t003-01-positive-core"
+    file: "src/stdlib/core/tests/t003_01_positive.dk"
+    expect: "pass"
+    spec_refs: ["3.3", "4.3", "4.4", "5.2"]
+  - id: "t003-01-negative-unproven-negation"
+    file: "src/stdlib/core/tests/t003_01_negative_negation.dk"
+    expect: "fail"
+    expected_diagnostic: "E-PROOF-FAILED"
+    error_code_range: "E0201-E0299"
+    spec_refs: ["4.3", "16.7"]
