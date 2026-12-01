@@ -3,11 +3,13 @@
 //! DeduKt TCB: intensional MLTT Core IR, NbE conversion, and proof checker.
 //! Spec v0.1 (§2.1, §3.1–3.4, §17–18) & ADR-0002. Zero `unsafe`, `std` + `dedukt-span` only.
 
+pub mod check;
 pub mod ir;
 pub mod nbe;
 
 use dedukt_span::Span;
 
+pub use check::{BindingKind, Context, ContextEntry, TypeChecker};
 pub use ir::{
     CoreTerm, CtorDecl, DeBruijnIdx, InductiveDecl, InductiveId, IntrinsicId, ModuleItem,
     Provenance, SymId, TermArena, TermId, TermSlice, UniverseLevel, Usage, VerifiedModule,
