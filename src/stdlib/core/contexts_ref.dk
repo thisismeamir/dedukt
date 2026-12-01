@@ -1,0 +1,48 @@
+// DeduKt Core Stdlib: Contexts, Qualified Operators & Definition Blocks (Spec v0.1 §7–9, §20)
+// Reference implementation of the Spec §20 Integrated Example.
+
+@context LinearAlgebra {
+    assume (Tensor : Type₀)
+    assume Tensor :: VectorSpace
+
+    binary Tensorial {
+        operator: +
+        domain: (Tensor, Tensor) -> Tensor
+        properties {
+            Associative
+            Commutative
+        }
+    }
+
+    assume (+_Tensorial) :: Associative
+}
+
+@context TensorAnalysis extends LinearAlgebra {
+    assume (A : Tensor)
+    assume (B : Tensor)
+
+    result {
+        out name : String = "tensorial-sum";
+        out description : String = "Explicitly qualified tensor addition";
+
+        return when { context contains TensorAnalysis } {
+            A +_Tensorial B
+        };
+
+        return A + B;
+    }
+}
+
+@context AbelianGroupTheory {
+    assume (G : Group)
+    assume G :: Abelian
+}
+
+// Constrained generic function signature (Spec §6.3)
+fun Process
+    : (T :> Real) :: Ordered, Continuous
+    -> (x : T)
+    -> T
+{
+    return x;
+}

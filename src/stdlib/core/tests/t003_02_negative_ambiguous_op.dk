@@ -1,0 +1,10 @@
+// Negative Wave 1 fixture: Spec §8.4 & §16.2 (E-OP-AMBIGUOUS)
+@context AmbiguousTensorPlus extends LinearAlgebra {
+    binary AltTensorial {
+        operator: +
+        domain: (Tensor, Tensor) -> Tensor
+    }
+    assume (A : Tensor)
+    assume (B : Tensor)
+    badSum = A + B;
+}

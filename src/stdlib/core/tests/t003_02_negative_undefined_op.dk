@@ -1,0 +1,7 @@
+// Negative Wave 1 fixture: Spec §8.4 & §16.3 (E-OP-UNDEFINED)
+@context UndefinedOpCheck {
+    assume (A : Matrix)
+    assume (B : Tensor)
+    // No `+` interpretation exists for (Matrix, Tensor)
+    badCrossAdd = A + B;
+}

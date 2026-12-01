@@ -1,0 +1,8 @@
+// Negative Wave 1 fixture: Spec §9.5–9.6 & §16.5 (overlapping contextual definitions)
+@context ContextA {}
+@context ContextB extends ContextA {
+    overlap {
+        return when { context contains ContextA } { 10 };
+        return when { context contains ContextB } { 20 };
+    }
+}

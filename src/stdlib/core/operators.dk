@@ -1,0 +1,44 @@
+// DeduKt Core Stdlib: Operator Symbols & Domain Interpretations (Spec v0.1 §8.1–8.6)
+// Syntactic operator symbols carry no universal mathematical meaning or laws.
+
+operator binary +
+operator binary *
+
+binary NatAddition {
+    operator: +
+    domain: (Nat, Nat) -> Nat
+    properties {
+        Associative
+        Commutative
+    }
+}
+
+binary NatMultiplication {
+    operator: *
+    domain: (Nat, Nat) -> Nat
+    properties {
+        Associative
+        Commutative
+        Identity
+    }
+}
+
+binary Matrixial {
+    operator: +
+    domain: (Matrix, Matrix) -> Matrix
+    properties {
+        Associative
+        Commutative
+    }
+}
+
+// Note (Spec §8.6): declaring properties in an operator contract does NOT prove them;
+// a proof or scoped `assume` is still required before symbolic rewrites may apply them.
+binary GenericMultiplication {
+    operator: *
+    domain: (T, T) -> T
+    properties {
+        Associative
+        Identity
+    }
+}

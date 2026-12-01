@@ -1,0 +1,5 @@
+// Positive Wave 1 fixture: Spec §7.2, §8.5, §9.3, §9.5, §20
+@context TensorAnalysisCheck extends TensorAnalysis {
+    label = result.name;
+    sum = A +_Tensorial B;
+}

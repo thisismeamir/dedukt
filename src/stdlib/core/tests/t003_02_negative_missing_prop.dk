@@ -1,0 +1,8 @@
+// Negative Wave 1 fixture: Spec §6.3 & §16.4 (missing property evidence)
+@context MissingPropertyEvidence {
+    assume (U : Type₀)
+    U <: Real
+    assume (u : U)
+    // U lacks Ordered and Continuous evidence required by Process
+    badCall = Process(u);
+}

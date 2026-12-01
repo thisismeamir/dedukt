@@ -12,3 +12,31 @@ cases:
     expected_diagnostic: "E-PROOF-FAILED"
     error_code_range: "E0201-E0299"
     spec_refs: ["4.3", "16.7"]
+  - id: "t003-02-positive-contexts-and-defblocks"
+    file: "src/stdlib/core/tests/t003_02_positive_contexts.dk"
+    expect: "pass"
+    spec_refs: ["7.2", "8.5", "9.3", "9.5", "20"]
+  - id: "t003-02-negative-ambiguous-operator"
+    file: "src/stdlib/core/tests/t003_02_negative_ambiguous_op.dk"
+    expect: "fail"
+    expected_diagnostic: "E-OP-AMBIGUOUS"
+    error_code_range: "E0201-E0299"
+    spec_refs: ["8.4", "16.2"]
+  - id: "t003-02-negative-missing-property-evidence"
+    file: "src/stdlib/core/tests/t003_02_negative_missing_prop.dk"
+    expect: "fail"
+    expected_diagnostic: "E-PROP-MISSING"
+    error_code_range: "E0201-E0299"
+    spec_refs: ["6.3", "16.4"]
+  - id: "t003-02-negative-context-overlap"
+    file: "src/stdlib/core/tests/t003_02_negative_ctx_overlap.dk"
+    expect: "fail"
+    expected_diagnostic: "E-CTX-AMBIGUOUS"
+    error_code_range: "E0201-E0299"
+    spec_refs: ["9.5", "9.6", "16.5"]
+  - id: "t003-02-negative-undefined-operator"
+    file: "src/stdlib/core/tests/t003_02_negative_undefined_op.dk"
+    expect: "fail"
+    expected_diagnostic: "E-OP-UNDEFINED"
+    error_code_range: "E0201-E0299"
+    spec_refs: ["8.4", "16.3"]
