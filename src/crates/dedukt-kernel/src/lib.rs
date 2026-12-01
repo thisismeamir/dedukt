@@ -4,6 +4,7 @@
 //! Spec v0.1 (§2.1, §3.1–3.4, §17–18) & ADR-0002. Zero `unsafe`, `std` + `dedukt-span` only.
 
 pub mod ir;
+pub mod nbe;
 
 use dedukt_span::Span;
 
@@ -11,6 +12,7 @@ pub use ir::{
     CoreTerm, CtorDecl, DeBruijnIdx, InductiveDecl, InductiveId, IntrinsicId, ModuleItem,
     Provenance, SymId, TermArena, TermId, TermSlice, UniverseLevel, Usage, VerifiedModule,
 };
+pub use nbe::{Closure, NbeEngine, NeutId, Neutral, Val, ValId};
 
 /// Structured kernel diagnostic codes (CONTRIBUTING §4, ADR-0002 §5).
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
