@@ -209,6 +209,8 @@ impl<'a> Parser<'a> {
     }
 
     fn bump_or_cur(&mut self, k: TokenKind) -> Span {
-        if self.cur().kind == k { self.bump().span } else { self.cur().span }
+        let t = self.cur();
+        if k == TokenKind::RBrace && crate::recovery::check_rbrace(t, self.diagnostics).is_none() { return t.span; }
+        if t.kind == k { self.bump().span } else { t.span }
     }
 }
