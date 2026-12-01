@@ -1,0 +1,8 @@
+[package]
+name = "dedukt-kernel"
+version = "0.1.0"
+edition = "2021"
+description = "DeduKt Trusted Computing Base: intensional MLTT Core IR, NbE conversion, and proof checker"
+
+[dependencies]
+dedukt-span = { path = "../dedukt-span" }
