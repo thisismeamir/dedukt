@@ -5,3 +5,4 @@ pub mod diagnostics;
 pub mod intrinsics;
 pub mod ir;
 pub mod lower;
+pub mod vm;
