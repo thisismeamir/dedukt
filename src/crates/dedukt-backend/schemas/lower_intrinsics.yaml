@@ -1,0 +1,9 @@
+# DeduKt Stage 0 @lower Intrinsic Registry (ADR-0003)
+schema_version: 1
+spec_version: "0.1"
+intrinsics:
+  - { id: 1, name: f64_add, arity: 2, domain: approx, unique_in_place: false, error_propagation: additive_ulp }
+  - { id: 2, name: f64_mul, arity: 2, domain: approx, unique_in_place: false, error_propagation: multiplicative_ulp }
+  - { id: 3, name: array_alloc, arity: 2, domain: exact, unique_in_place: true }
+  - { id: 4, name: array_set_inplace, arity: 3, domain: exact, unique_in_place: true }
+  - { id: 5, name: simd_map, arity: 2, domain: approx, unique_in_place: true }
